@@ -1,0 +1,40 @@
+# MODEL WEIGHTS ARE FETCHED, NEVER COMMITTED. rtdetr-l.pt is ~63 MB and comes from the
+# ultralytics release on first run; the RTMPose ONNX files come from rtmlib the same way.
+models/
+*.pt
+*.onnx
+
+# RUN OUTPUT. joints.json is ~1-3 MB per 1000 frames and annotated.mp4 is the size of the
+# input video. Neither belongs in history: they are reproducible from the input in one command.
+out/
+data/
+*.mp4
+*.mov
+*.MOV
+*.MP4
+*.avi
+*.mkv
+
+# NO FRAMES, NO CLIPS, EVER. A public repo is public history - a video or a rendered frame
+# pushed once is retrievable even after a later commit deletes it. Players did not consent to
+# appearing here.
+*.jpg
+*.jpeg
+*.png
+frames/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

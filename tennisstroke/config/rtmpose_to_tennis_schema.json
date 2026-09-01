@@ -1,0 +1,131 @@
+{
+  "_note": "EXPERIMENT-LOCAL mapping. RTMPose keypoint indices -> the production joints.json schema consumed by inference/pipeline/the downstream stroke consumer (snake_case joint names, x/y normalized + x_px/y_px + confidence + visible). Data-driven: the adapter reads this file and hardcodes no indices. Supports BOTH backends so the pose stage is swappable without touching downstream code. Nothing here modifies any production file.",
+  "formats": {
+    "coco_17": {
+      "_desc": "rtmlib.Body / RTMPose-m body-only. Index layout = COCO-17.",
+      "expected_num_keypoints": 17,
+      "direct": {
+        "nose": 0,
+        "left_eye": 1,
+        "right_eye": 2,
+        "left_ear": 3,
+        "right_ear": 4,
+        "left_shoulder": 5,
+        "right_shoulder": 6,
+        "left_elbow": 7,
+        "right_elbow": 8,
+        "left_wrist": 9,
+        "right_wrist": 10,
+        "left_hip": 11,
+        "right_hip": 12,
+        "left_knee": 13,
+        "right_knee": 14,
+        "left_ankle": 15,
+        "right_ankle": 16
+      },
+      "approximate": {
+        "neck": { "op": "midpoint", "from": [5, 6] },
+        "mid_hip": { "op": "midpoint", "from": [11, 12] }
+      },
+      "extras_sidecar": {},
+      "unavailable": {
+        "_desc": "Joints the Hawk-Eye reference carries but this format cannot supply. NEVER synthesized — omitted so no metric silently consumes a fabricated point.",
+        "joints": ["mid_spine", "skull", "left_big_toe", "right_big_toe", "left_heel", "right_heel", "left_small_toe", "right_small_toe"]
+      }
+    },
+    "coco_wholebody_133": {
+      "_desc": "rtmlib.Wholebody / RTMPose WholeBody. Layout: 0-16 body(COCO-17), 17-22 feet, 23-90 face(68), 91-111 left hand(21), 112-132 right hand(21).",
+      "expected_num_keypoints": 133,
+      "direct": {
+        "nose": 0,
+        "left_eye": 1,
+        "right_eye": 2,
+        "left_ear": 3,
+        "right_ear": 4,
+        "left_shoulder": 5,
+        "right_shoulder": 6,
+        "left_elbow": 7,
+        "right_elbow": 8,
+        "left_wrist": 9,
+        "right_wrist": 10,
+        "left_hip": 11,
+        "right_hip": 12,
+        "left_knee": 13,
+        "right_knee": 14,
+        "left_ankle": 15,
+        "right_ankle": 16,
+        "left_big_toe": 17,
+        "left_small_toe": 18,
+        "left_heel": 19,
+        "right_big_toe": 20,
+        "right_small_toe": 21,
+        "right_heel": 22,
+        "left_thumb": 95,
+        "left_index": 99,
+        "left_pinky": 111,
+        "right_thumb": 116,
+        "right_index": 120,
+        "right_pinky": 132
+      },
+      "approximate": {
+        "neck": { "op": "midpoint", "from": [5, 6] },
+        "mid_hip": { "op": "midpoint", "from": [11, 12] }
+      },
+      "extras_sidecar": {
+        "_desc": "Rich keypoints kept OUT of the detector schema so they cannot break it.",
+        "face": [23, 90],
+        "left_hand": [91, 111],
+        "right_hand": [112, 132]
+      },
+      "unavailable": {
+        "_desc": "Hawk-Eye carries these; RTMPose cannot. Omitted, never faked.",
+        "joints": ["mid_spine", "skull"]
+      }
+    }
+  },
+  "visible_score_threshold": 0.3,
+  "_visible_note": "RTMPose emits a per-keypoint score 0..1. visible = score >= threshold, mirroring the Sapiens2 'visible' boolean the downstream stroke consumer gates on. Sweepable.",
+  "downstream_required_joints": {
+    "_desc": "Verified by reading inference/pipeline/the downstream stroke consumer (read-only) and the tennis biomechanics metric set. verify_downstream_coverage() hard-fails if the chosen format cannot supply these.",
+    "stroke_labeler": [
+      "right_wrist", "left_wrist",
+      "right_shoulder", "left_shoulder",
+      "right_elbow",
+      "right_hip", "left_hip"
+    ],
+    "biomechanics": [
+      "nose",
+      "left_elbow",
+      "right_knee", "left_knee",
+      "right_ankle", "left_ankle"
+    ]
+  },
+  "hawkeye_name_map": {
+    "_desc": "Bidirectional bridge between the production snake_case 2D names and the Hawk-Eye camelCase 3D names (ground_truth/{match}/poses/*.json). Needed to compare my output against professional reference at all. Hawk-Eye joints with no entry here (skull, midSpine) have no RTMPose equivalent.",
+    "nose": "nose",
+    "left_eye": "lEye",
+    "right_eye": "rEye",
+    "left_ear": "lEar",
+    "right_ear": "rEar",
+    "left_shoulder": "lShoulder",
+    "right_shoulder": "rShoulder",
+    "left_elbow": "lElbow",
+    "right_elbow": "rElbow",
+    "left_wrist": "lWrist",
+    "right_wrist": "rWrist",
+    "left_hip": "lHip",
+    "right_hip": "rHip",
+    "left_knee": "lKnee",
+    "right_knee": "rKnee",
+    "left_ankle": "lAnkle",
+    "right_ankle": "rAnkle",
+    "neck": "neck",
+    "mid_hip": "midHip",
+    "left_big_toe": "lBigToe",
+    "right_big_toe": "rBigToe",
+    "left_small_toe": "lLittleToe",
+    "right_small_toe": "rLittleToe",
+    "left_heel": "lHeel",
+    "right_heel": "rHeel"
+  }
+}

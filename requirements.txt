@@ -1,0 +1,13 @@
+# Perception models. Both fetch their own weights on first run - nothing proprietary here.
+rtmlib>=0.0.13            # RTMPose wrapper: the 2D skeleton
+onnxruntime>=1.16         # RTMPose backend. Swap for onnxruntime-gpu to use --device cuda
+ultralytics>=8.1          # RT-DETR-L: racket and ball
+
+# Everything else.
+numpy>=1.24
+opencv-python>=4.8        # video decode + the --annotate overlay
+
+# NOT REQUIRED, AND DELIBERATELY ABSENT: torch is pulled in by ultralytics, so it is
+# unpinned here rather than pinned twice with two different opinions. If you only need
+# stroke types and the body track, --no-equipment skips ultralytics entirely and this
+# runs on numpy, opencv and onnxruntime alone.

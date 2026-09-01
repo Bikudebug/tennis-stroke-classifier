@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tennis-stroke-classifier"
+version = "0.1.0"
+description = "Tennis stroke classification (forehand/backhand/serve) and 2D body tracking from a single video"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["tennis", "pose-estimation", "sports-analytics", "stroke-classification", "biomechanics"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+  "Intended Audience :: Science/Research",
+]
+
+# PYTHON 3.10 IS THE FLOOR because the code uses PEP 604 unions (`float | None`) in
+# annotations that are evaluated at runtime by argparse-adjacent helpers, and the
+# walrus-in-comprehension form in the ball tracker. Not an arbitrary choice.
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python>=4.8",
+  "rtmlib>=0.0.13",
+  "onnxruntime>=1.16",
+  "ultralytics>=8.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/Bikudebug/tennis-stroke-classifier"
+Issues = "https://github.com/Bikudebug/tennis-stroke-classifier/issues"
+
+[project.scripts]
+tennisstroke = "tennisstroke.run:main"
+
+[tool.setuptools]
+packages = ["tennisstroke"]
+
+[tool.setuptools.package-data]
+# THE CONFIGS MUST TRAVEL WITH THE PACKAGE. Every threshold lives in thresholds.json, so an
+# install without it is an install that cannot classify anything - the stages raise rather
+# than fall back to a hardcoded default, which is the whole contract.
+tennisstroke = ["config/*.json"]

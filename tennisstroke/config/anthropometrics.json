@@ -1,0 +1,51 @@
+{
+ "schema": "tennisstroke_anthropometrics_v1",
+ "_what_this_is": "Winter (2009) body-segment lengths as a fraction of standing height. Used ONLY to convert pixel measurements into metres. Stroke CLASSIFICATION does not need this file at all - it works in trunk lengths and bbox diagonals, which are dimensionless. Metric speeds do need it, and they need the player's height.",
+ "anthropometrics": {
+  "_source": "Winter, D.A. (2009), Biomechanics and Motor Control of Human Movement, 4th ed., Table 4.1 - body-segment lengths as a fraction of standing height H. Used for subject-based (markerless) metric scale recovery in the pose-only calibration fallback; calibrating from the person (not the court) keeps the method venue-independent.",
+  "reference_stature_m": 1.75,
+  "_reference_stature_note": "Population-average adult standing height, used ONLY as the absolute metric anchor when the subject's true height is unknown. Override per job when the player's height is known (e.g. from match metadata). The cross-segment median makes the recovered scale robust; this single value is the one unavoidable metric assumption of monocular-baseline scale recovery.",
+  "segments": {
+   "left_upper_arm": {
+    "a": "left_shoulder",
+    "b": "left_elbow",
+    "fraction_of_stature": 0.186
+   },
+   "right_upper_arm": {
+    "a": "right_shoulder",
+    "b": "right_elbow",
+    "fraction_of_stature": 0.186
+   },
+   "left_forearm": {
+    "a": "left_elbow",
+    "b": "left_wrist",
+    "fraction_of_stature": 0.146
+   },
+   "right_forearm": {
+    "a": "right_elbow",
+    "b": "right_wrist",
+    "fraction_of_stature": 0.146
+   },
+   "left_thigh": {
+    "a": "left_hip",
+    "b": "left_knee",
+    "fraction_of_stature": 0.245
+   },
+   "right_thigh": {
+    "a": "right_hip",
+    "b": "right_knee",
+    "fraction_of_stature": 0.245
+   },
+   "left_shank": {
+    "a": "left_knee",
+    "b": "left_ankle",
+    "fraction_of_stature": 0.246
+   },
+   "right_shank": {
+    "a": "right_knee",
+    "b": "right_ankle",
+    "fraction_of_stature": 0.246
+   }
+  }
+ }
+}
