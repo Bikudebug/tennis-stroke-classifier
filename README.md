@@ -2,6 +2,12 @@
 
 Official code release for the paper *(title TBD — manuscript in preparation)*.
 
+> **This code now lives with the tennis dashboard.** Apollo keeps one repository per sport, so the
+> pipeline and the dashboard that displays its results were brought together:
+> **https://github.com/Bikudebug/apollo-sports-tennis-dashboard** — the pipeline is under
+> `pipeline/`, and this method write-up travels with it as `pipeline/README.md`. This repository is
+> kept as it stands because the paper cites it; new work happens in the other one.
+
 > **Status.** Code is released and runnable. The formal benchmark, ablations and comparison
 > against published baselines are **in preparation** and are not yet in this repository. The
 > numbers reported in [Preliminary results](#5-preliminary-results) are a held-out development
